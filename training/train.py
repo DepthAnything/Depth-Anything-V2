@@ -120,7 +120,13 @@ def run_eval(model, cfg: dict, pairs, out_dir: Path | None = None, save_pred: bo
     def pred_fn(rgb_path, key):
         # 與 zero_shot.py／evaluate.py 相同：預測以 float16 存檔，分數由 float16 值計算，
         # 所以這裡算的分數和事後用 pred/*.npy 重算的分數逐位元相同。
-        disp = model.infer_image(read_rgb_bgr(rgb_path), size).astype(np.float16)
+        # 尺度不變的 loss 會讓輸出整體越練越大（392 baseline 5 epoch 後約 1e13），超過 float16
+        # 上限 65504 會變 inf。每張先除以自己的正中位數：lsq_disp 會逐張重新擬合尺度，分數不變。
+        disp = model.infer_image(read_rgb_bgr(rgb_path), size)
+        pos = disp[disp > 0]
+        if pos.size:
+            disp = disp / np.median(pos)
+        disp = disp.astype(np.float16)
         if pred_dir is not None:
             np.save(pred_dir / f"{sample_key(rgb_path, root)}.npy", disp)
         return disp.astype(np.float32)
@@ -289,6 +295,7 @@ def train(cfg: dict, out: Path, resume: bool):
                 dt_step = (time.time() - t0) / n_acc
                 t_steps.append(dt_step)
                 rec = {"step": step, "epoch": epoch, **{k: v / n_acc for k, v in acc.items()},
+                       "pred_median": float(pred.detach().float().median()),   # 觀察輸出尺度漂移
                        "lr": {g["name"]: g["lr"] for g in optimizer.param_groups},
                        "sec_per_step": round(dt_step, 4),
                        "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 2**30, 3) if dev.type == "cuda" else None}
