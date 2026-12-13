@@ -22,6 +22,8 @@ DEFAULTS = {
     "data": {
         "root": "data/flsea_vi",
         "train_manifest": "splits/train.jsonl",
+        "epoch_samples": None,   # C: repeat L to match the full train-set step budget
+        "pseudo_dir": None,      # C: completed raw-disparity cache for this seed
         "val_list": "splits/val.txt",
         "test_list": "splits/test.txt",
         "input_size": 392,       # 訓練裁切與推論解析度（392 消融／518 整合版）
@@ -112,6 +114,9 @@ def apply_overrides(cfg: dict, overrides: list[str]) -> dict:
 
 
 def validate(cfg: dict):
+    n = cfg["data"]["epoch_samples"]
+    if n is not None and (type(n) is not int or n < cfg["optim"]["batch_size"]):
+        raise ValueError("data.epoch_samples must provide at least one effective batch")
     if cfg["data"]["input_size"] % 14:
         raise ValueError("data.input_size must be a multiple of 14")
     if cfg["train"]["amp"] not in ("bf16", "fp16", "none"):

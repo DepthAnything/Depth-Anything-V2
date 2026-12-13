@@ -1,0 +1,52 @@
+{
+  "release_id": "flsea_vi_v5_sequence_v1",
+  "seed": 42,
+  "block_frames": 100,
+  "train_sha256": "67517e3d1f1694db52025c8a6250105ded8cbe9ea0ce3566020191c1720397bb",
+  "labeled": 3603,
+  "unlabeled": 14411,
+  "per_sequence": {
+    "canyons/flatiron": {
+      "labeled": 495,
+      "unlabeled": 1979
+    },
+    "canyons/u_canyon": {
+      "labeled": 579,
+      "unlabeled": 2316
+    },
+    "red_sea/big_dice_loop": {
+      "labeled": 632,
+      "unlabeled": 2527
+    },
+    "red_sea/coral_table_loop": {
+      "labeled": 203,
+      "unlabeled": 814
+    },
+    "red_sea/cross_pyramid_loop": {
+      "labeled": 330,
+      "unlabeled": 1322
+    },
+    "red_sea/dice_path": {
+      "labeled": 286,
+      "unlabeled": 1142
+    },
+    "red_sea/landward_path": {
+      "labeled": 241,
+      "unlabeled": 963
+    },
+    "red_sea/northeast_path": {
+      "labeled": 352,
+      "unlabeled": 1407
+    },
+    "red_sea/pier_path": {
+      "labeled": 267,
+      "unlabeled": 1068
+    },
+    "red_sea/sub_pier": {
+      "labeled": 218,
+      "unlabeled": 873
+    }
+  },
+  "labeled_sha256": "30634586b05037bb52db427773b0c3cb837482f7b80231635f0edcbaa38008d1",
+  "unlabeled_sha256": "5bcd26ee78dfcb03a9b7242de3a06e6569f77519643499ef3c6292035657a1a3"
+}

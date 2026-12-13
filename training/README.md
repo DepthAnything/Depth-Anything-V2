@@ -36,7 +36,7 @@ python -m training.train --config configs/train/baseline_vits_392.json --eval-on
 | A loss | `loss.*`（直接傳給 `build_loss`） | `--set loss.preset='"ssi_gm_edge"' loss.w_edge=2.0` |
 | B LoRA | `lora.enabled/r/alpha/targets/blocks/lr/dropout` | `--set lora.enabled=true lora.r=16 lora.alpha=32` |
 | B SE | `se.enabled/reduction/lr`（**欄位已預留，模組待 B 接上** `training/model.py`） | — |
-| C 偽標籤 | `data.train_manifest` 指向自己的清單 | 偽標籤 target 的接法待第 4 天決定 |
+| C 偽標籤 | `data.train_manifest`、`data.epoch_samples`、`data.pseudo_dir` | [C 線實驗與重現方式](../docs/C_PSEUDO.md) |
 | D 學習率 | `optim.encoder_lr`、`optim.decoder_lr_mult`、`optim.layer_decay`、`sched.*` | `--set optim.layer_decay=0.8` |
 | E 凍結 | `freeze.mode`：`none`／`decoder_only`／`partial` | `--set freeze.mode='"partial"' freeze.trainable_last_blocks=4` |
 

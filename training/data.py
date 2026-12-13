@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import torch
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, RandomSampler
 
 from evaluation.datasets import read_list
 from metric_depth.dataset.flsea import FLSea, seed_worker
@@ -26,14 +26,24 @@ def build_train_loader(cfg: dict, out_dir: Path) -> tuple[DataLoader, str]:
     manifest = _subset_manifest(cfg, out_dir) if dc["train_limit"] else dc["train_manifest"]
     size = (dc["input_size"], dc["input_size"])
     ds = FLSea(manifest, dc["root"], "train", size=size)
+    if dc["pseudo_dir"]:
+        from training.c_pseudo import combine
+        ds = combine(ds, cfg)
     bs = cfg["optim"]["batch_size"] // cfg["optim"]["accum_steps"]   # micro-batch
+    generator = torch.Generator().manual_seed(cfg["seed"])
+    # Without replacement within each cycle. Reseeding loader.generator also
+    # replays this sampler on resume. The full-data branch keeps its old order.
+    sampler = None
+    if dc["epoch_samples"] is not None:
+        sampler = RandomSampler(ds, replacement=False, num_samples=dc["epoch_samples"], generator=generator)
     loader = DataLoader(
-        ds, batch_size=bs, shuffle=True, drop_last=len(ds) >= bs,
+        ds, batch_size=bs, shuffle=sampler is None, sampler=sampler,
+        drop_last=len(ds) >= bs or sampler is not None,
         num_workers=dc["num_workers"], pin_memory=True,
         # 不用 persistent_workers：每個 epoch 重建 worker，隨機裁切只由 seed+epoch 決定，
         # 從 last.pth 續跑才會和不中斷的結果逐位元相同。
         persistent_workers=False,
-        worker_init_fn=seed_worker, generator=torch.Generator().manual_seed(cfg["seed"]),
+        worker_init_fn=seed_worker, generator=generator,
     )
     return loader, manifest
 

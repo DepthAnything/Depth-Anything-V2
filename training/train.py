@@ -255,11 +255,15 @@ def train(cfg: dict, out: Path, resume: bool):
             if micro >= steps_per_epoch * accum:     # 湊不滿一次 accumulation 的尾巴丟掉
                 break
             img = batch["image"].to(dev, non_blocking=True)
-            depth = batch["depth"].to(dev, non_blocking=True)
+            mixed = "target" in batch
+            target = batch["target" if mixed else "depth"].to(dev, non_blocking=True)
             mask = batch["valid_mask"].to(dev, non_blocking=True)
             with torch.autocast("cuda", dtype=amp_dtype, enabled=amp_dtype is not None):
                 pred = model(img)
-            loss, logs = criterion(pred.float(), depth, mask, gt_type="depth", image=img)
+            loss, logs = criterion(pred.float(), target, mask,
+                                   gt_type="disparity" if mixed else "depth", image=img)
+            if mixed:
+                logs["pseudo_fraction"] = batch["pseudo"].float().mean().item()
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite loss at step {step}: {logs}")
             if micro % accum == 0:
