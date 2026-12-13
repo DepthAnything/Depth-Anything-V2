@@ -33,7 +33,7 @@ import numpy as np
 import torch
 
 from evaluation.datasets import PRESETS, read_rgb_bgr
-from evaluation.evaluate import evaluate, format_summary, sample_key, write_results
+from evaluation.evaluate import evaluate, format_summary, sample_key, storage_disparity, write_results
 from losses import build_loss
 from training.config import load_config
 from training.determinism import patch_dinov2
@@ -118,15 +118,16 @@ def run_eval(model, cfg: dict, pairs, out_dir: Path | None = None, save_pred: bo
         pred_dir.mkdir(parents=True, exist_ok=True)
 
     def pred_fn(rgb_path, key):
-        # 與 zero_shot.py／evaluate.py 相同：預測以 float16 存檔，分數由 float16 值計算，
-        # 所以這裡算的分數和事後用 pred/*.npy 重算的分數逐位元相同。
-        disp = model.infer_image(read_rgb_bgr(rgb_path), size).astype(np.float16)
+        # 與 zero_shot.py 共用精度規則，計分時讀取與存檔相同的值。
+        disp = storage_disparity(model.infer_image(read_rgb_bgr(rgb_path), size))
         if pred_dir is not None:
             np.save(pred_dir / f"{sample_key(rgb_path, root)}.npy", disp)
         return disp.astype(np.float32)
 
     ec = cfg["eval"]
     summary, rows = evaluate(pairs, root, PRESETS[ec["preset"]], pred_fn, "disparity", ec["align"])
+    if not all(math.isfinite(v) for v in summary["per_image"].values()):
+        raise ValueError("Non-finite validation or evaluation metrics")
     if out_dir is not None:
         write_results(str(out_dir), summary, rows)
     return summary

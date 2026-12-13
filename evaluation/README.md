@@ -53,10 +53,11 @@ canyons/flatiron/imgs/16233051861828660.tiff canyons/flatiron/depth/162330518618
 - 檔名 = `sample_key(rgb_path, data_root) + ".npy"`：相對路徑去副檔名、`/` 換成 `__`
   例：`canyons/flatiron/imgs/123.tiff` → `canyons__flatiron__imgs__123.npy`
 - 解析度不同沒關係，評估時會自動 resize 回 GT 大小。
+- 相對逆深度的尺度不固定。共用的 `storage_disparity` 函式會先檢查有限值，再依單張預測的絕對值上限選擇精度。超過 65,504 時整張保留 float32，其餘使用 float16。舊檔若已溢位，請用原權重重新推論到新目錄。
 
 ```python
-from evaluation.evaluate import sample_key
-np.save(f"{pred_dir}/{sample_key(rgb_path, data_root)}.npy", disp.astype(np.float16))
+from evaluation.evaluate import sample_key, storage_disparity
+np.save(f"{pred_dir}/{sample_key(rgb_path, data_root)}.npy", storage_disparity(disp))
 ```
 
 ### 序列名稱

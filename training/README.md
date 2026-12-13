@@ -79,7 +79,7 @@ outputs/experiment_log.csv   每次訓練結束自動附加一列，貼到共用
   - DINOv2 位置編碼的 bicubic 插值在 CUDA 上沒有決定性的反向傳播，`training/determinism.py` 改用等價的矩陣乘法算梯度（forward 不變）。
   - A 的 loss 原本用 `torch.nanmedian`，bf16 下數值相同的像素很多，梯度每次落在不同像素；改成穩定排序取同一個中位數值。
 - **續跑**：中斷後 `--resume`，結果和不中斷逐位元相同。
-- **零樣本一致**：`--eval-only` 不給權重時，預測檔與分數和 E 的 `evaluation/zero_shot.py` 逐位元相同。訓練中 val 的分數和事後用 `pred/*.npy` 重算的也相同（都用 float16 預測計分）。
+- **零樣本一致**。逐張預測沿用 E 的 `evaluation/zero_shot.py` 儲存規則。通常使用 float16，超過其有限範圍時整張保留 float32。訓練中的 val 和事後讀取 `pred/*.npy` 計分使用相同的數值。
 - 不同 GPU／驅動之間不保證逐位元相同；比較表請註明機器。
 
 ## 6. 檢查指令

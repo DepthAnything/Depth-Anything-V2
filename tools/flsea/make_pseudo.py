@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, Subset
 
+from evaluation.evaluate import storage_disparity
 from training.c_pseudo import budget, cache_path, digest, pool_for, read_disp
 from training.config import load_config
 from training.model import build_model
@@ -56,7 +57,7 @@ def infer(model, pool, folder, batch_size, num_workers, device):
             path = cache_path(folder, pool.rows[idx])
             path.parent.mkdir(parents=True,exist_ok=True)
             tmp = path.with_suffix(".part.npy")
-            np.save(tmp, pred[j].astype(np.float16), allow_pickle=False)
+            np.save(tmp, storage_disparity(pred[j]), allow_pickle=False)
             read_disp(tmp, image.shape[-2:])
             tmp.replace(path)
             n += 1
@@ -81,7 +82,7 @@ def main():
     pool = pool_for(cfg)
     meta = budget()
     info = {"seed":args.seed,"input_size":pool.size,"teacher_sha256":digest(source),
-            "teacher_step":state["step"], "target":"disparity", "dtype":"float16",
+            "teacher_step":state["step"], "target":"disparity", "dtype":"float16_or_float32",
             "unlabeled_sha256":meta["unlabeled_sha256"],"labeled_sha256":meta["labeled_sha256"]}
     folder.mkdir(parents=True,exist_ok=True)
     provenance = folder/"teacher.json"

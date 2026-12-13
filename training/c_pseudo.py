@@ -81,7 +81,7 @@ def cache_path(folder, row):
 
 def read_disp(path, shape):
     disp = np.load(path, allow_pickle=False)
-    if (disp.shape != tuple(shape) or disp.dtype != np.float16 or not np.isfinite(disp).all()
+    if (disp.shape != tuple(shape) or disp.dtype not in (np.float16, np.float32) or not np.isfinite(disp).all()
             or disp.min() < 0 or disp.max() == disp.min()):
         raise ValueError(f"Bad pseudo disparity for {path.name}")
     return disp.astype(np.float32)
