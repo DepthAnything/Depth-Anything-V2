@@ -1,5 +1,7 @@
 # C 線實驗規格與重現方式
 
+兩個種子的訓練與正式測試均已完成。請見[報告第二章](C_REPORT.md)、[實驗紀錄表](c_study/experiments.csv)、[完整數值](c_study/results.json)、[投影片](c_study/FLSea_C.pptx)及[逐頁講稿](c_study/C_TALK.md)。
+
 本實驗檢驗在 FLSea VI 的真實標註固定為 20% 時，使用其餘影像的教師預測能否改善留出序列的相對深度估計。依全組分工，這一組比較獨立於全部標註的整合版。
 
 ## 資料與分組
