@@ -364,7 +364,7 @@ def eval_only(cfg: dict, out: Path, ckpt: str | None, split: str, save_pred: boo
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", required=True)
-    p.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="覆寫 config，例如 optim.encoder_lr=1e-5")
+    p.add_argument("--set", nargs="+", action="extend", default=[], metavar="KEY=VALUE", help="覆寫 config，例如 optim.encoder_lr=1e-5")
     p.add_argument("--name", help="覆寫 exp_name（輸出資料夾名稱）")
     p.add_argument("--resume", action="store_true", help="從 outputs/<exp>/ckpt/last.pth 續跑")
     p.add_argument("--overwrite", action="store_true", help="輸出資料夾已存在時仍然覆寫")
