@@ -56,7 +56,12 @@ python -m tools.flsea.c_study --final
 python -m tools.flsea.c_results
 ```
 
-加上 `--final` 可一次排完整流程。程式會先凍結 `outputs/C_selection.json`，才讀取最終測試影像。完成後，`outputs/C_report/results.json` 和 `experiments.csv` 提供可核對的分數、相對權重路徑及 SHA-256。完整的訓練環境日誌、影像、預測與權重保留在執行環境。
+加上 `--final` 可一次排完整流程。程式會先凍結 `outputs/C_selection.json`，才讀取最終測試影像。完成後執行 `c_results`，程式會比對訓練與測試設定，並核對共用實驗紀錄表的 seed、負責人、最佳輪次及驗證分數。
+
+- `outputs/C_report/experiments.csv` 每次訓練一列，包含日期、負責人、設定檔、seed、驗證及測試指標、計分張數、權重相對位置、SHA-256 與一句驗證觀察。輪次從 1 開始，原始訓練日誌從 0 開始。
+- `outputs/C_report/results.json` 提供逐組分數、各 seed 的配對差值及兩個 seed 的平均。差值以 L+U 減 L，AbsRel 和 RMSE 為負代表改善，δ1 為正代表改善。
+
+完整的訓練環境日誌、影像、預測與權重保留在執行環境。
 
 ## 評估檢查與研究範圍
 
