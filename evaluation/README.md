@@ -137,5 +137,6 @@ val_absrel = summary["per_image"]["abs_rel"]   # 用這個選 checkpoint
 
 - [ ] FLSea GT 單位與 `max_depth`（C）
 - [ ] 正式 split 清單 `splits/{train,val,test}.txt`（C）
-- [ ] 第 3 天固定 4–6 張定性圖 → `evaluation/qual_samples.txt`（E）
+- [x] 固定 6 張定性圖 → `evaluation/qual_samples.txt`（E，全部取自 test 的 Horse Canyon，只依零樣本結果挑選，不用來選模型）。由上到下：
+  1. 近距離礁石 2. 中距離（繩子、框架）3. 明亮沙地和岩壁 4. 混濁遠景（遠處被壓近）5. 昏暗岩縫（暗＝遠）6. 開放水域和魚（水域無 GT）
 - [ ] 第 3 天 C 定稿評估腳本後，用定稿版重算零樣本（E）
