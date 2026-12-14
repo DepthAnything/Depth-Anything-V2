@@ -15,6 +15,7 @@
 | `zero_shot.py` | 用官方 DA V2 權重推論並算分（零樣本 baseline） | E |
 | `qualitative.py` | 畫定性比較圖：RGB｜GT｜各方法｜誤差圖 | 所有人：報告用圖 |
 | `sanity_check.py` | 驗證評估腳本正確（GT 當預測 → AbsRel=0、δ1=1 等） | 改了評估程式後必跑 |
+| `failure_cases.py` | 從 `per_image.csv` 找最差／最好的圖、兩個方法的退步案例，並輸出可給 `qualitative.py` 的清單 | 所有人：分析與報告 |
 
 ---
 
@@ -93,6 +94,16 @@ curl.exe -L -o checkpoints/depth_anything_v2_vits.pth "https://huggingface.co/de
 # (4) 定性圖（--method 可重複，由左到右排列；清單用全組共用的 qual_samples.txt）
 .venv\Scripts\python -m evaluation.qualitative --list evaluation/qual_samples.txt --data-root D:/data/FLSea --method "Zero-shot=outputs/zeroshot_vits_392/pred" --method "Baseline=outputs/baseline_392/pred" --out figs/zeroshot_vs_baseline.png
 ```
+
+```powershell
+# (5) 測試時解析度放大：用 D 的框架只做評估，改 data.input_size（見 training/README.md）
+python -m training.train --config configs/train/baseline_vits_392.json --eval-only --ckpt outputs/baseline_vits_392/ckpt/best.pth --split val --set data.input_size=518 --save-pred
+
+# (6) 失敗案例：最差 6 張 + 輸出清單；--compare 找 B 比 A 退步的圖
+.venv\Scripts\python -m evaluation.failure_cases --eval-dir outputs/baseline_392 --list splits/test.txt --n 6
+.venv\Scripts\python -m evaluation.failure_cases --eval-dir outputs/zeroshot_vits_392 --compare outputs/baseline_392
+```
+⚠️ 挑「要研究什麼」用 val；test 的失敗案例只用來在報告裡描述，不能拿來選模型或調參。
 
 常用參數：`--preset flsea|c3vd|generic`（預設 flsea）、`--align lsq_disp|lsq_depth|median|none`、`--pred-type disparity|depth`。
 
