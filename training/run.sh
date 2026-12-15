@@ -21,7 +21,11 @@ esac
 name="$2"
 shift 2
 
-PY="${PYTHON:-/home/yen/dl-work/.venv/bin/python}"
+# 預設用目前環境的 python；可用 PYTHON=/路徑/python 指定。
+PY="${PYTHON:-python}"
+if ! "$PY" -c "import torch" 2>/dev/null && [ -x /home/yen/dl-work/.venv/bin/python ]; then
+    PY=/home/yen/dl-work/.venv/bin/python
+fi
 sets=("$@")
 has_note=0
 for s in "${sets[@]}"; do
