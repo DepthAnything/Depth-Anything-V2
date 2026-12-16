@@ -26,14 +26,22 @@ PY="${PYTHON:-python}"
 if ! "$PY" -c "import torch" 2>/dev/null && [ -x /home/yen/dl-work/.venv/bin/python ]; then
     PY=/home/yen/dl-work/.venv/bin/python
 fi
-sets=("$@")
-has_note=0
-for s in "${sets[@]}"; do
-    [[ "$s" == note=* ]] && has_note=1
+# 以 -- 開頭的參數（例如 --resume）直接交給 train.py，其餘當成 --set 的 key=value。
+sets=(); flags=(); has_note=0
+for s in "$@"; do
+    case "$s" in
+        --*)    flags+=("$s") ;;
+        note=*) has_note=1; sets+=("$s") ;;
+        *)      sets+=("$s") ;;
+    esac
 done
 if [ $has_note -eq 0 ]; then
-    args="$*"; sets+=("note=\"$(basename "$cfg" .json) ${args//\"/}\"")
+    args="${sets[*]}"; sets+=("note=\"$(basename "$cfg" .json) ${args//\"/}\"")
 fi
 
+# 續跑時接在舊的 log 後面，不覆蓋
+tee_opt=()
+for f in "${flags[@]}"; do [ "$f" = "--resume" ] && tee_opt=(-a); done
+
 mkdir -p outputs
-"$PY" -W ignore -m training.train --config "$cfg" --name "$name" --set "${sets[@]}" 2>&1 | tee "outputs/$name.log"
+"$PY" -W ignore -m training.train --config "$cfg" --name "$name" "${flags[@]}" --set "${sets[@]}" 2>&1 | tee "${tee_opt[@]}" "outputs/$name.log"
