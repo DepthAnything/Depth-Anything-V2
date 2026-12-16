@@ -15,6 +15,7 @@
 | `zero_shot.py` | 用官方 DA V2 權重推論並算分（零樣本 baseline） | E |
 | `qualitative.py` | 畫定性比較圖：RGB｜GT｜各方法｜誤差圖 | 所有人：報告用圖 |
 | `sanity_check.py` | 驗證評估腳本正確（GT 當預測 → AbsRel=0、δ1=1 等） | 改了評估程式後必跑 |
+| `failure_cases.py` | 從 `per_image.csv` 找最差／最好的圖、兩個方法的退步案例，並輸出可給 `qualitative.py` 的清單 | 所有人：分析與報告 |
 
 ---
 
@@ -94,6 +95,16 @@ curl.exe -L -o checkpoints/depth_anything_v2_vits.pth "https://huggingface.co/de
 .venv\Scripts\python -m evaluation.qualitative --list evaluation/qual_samples.txt --data-root D:/data/FLSea --method "Zero-shot=outputs/zeroshot_vits_392/pred" --method "Baseline=outputs/baseline_392/pred" --out figs/zeroshot_vs_baseline.png
 ```
 
+```powershell
+# (5) 測試時解析度放大：用 D 的框架只做評估，改 data.input_size（見 training/README.md）
+python -m training.train --config configs/train/baseline_vits_392.json --eval-only --ckpt outputs/baseline_vits_392/ckpt/best.pth --split val --set data.input_size=518 --save-pred
+
+# (6) 失敗案例：最差 6 張 + 輸出清單；--compare 找 B 比 A 退步的圖
+.venv\Scripts\python -m evaluation.failure_cases --eval-dir outputs/baseline_392 --list splits/test.txt --n 6
+.venv\Scripts\python -m evaluation.failure_cases --eval-dir outputs/zeroshot_vits_392 --compare outputs/baseline_392
+```
+⚠️ 挑「要研究什麼」用 val；test 的失敗案例只用來在報告裡描述，不能拿來選模型或調參。
+
 常用參數：`--preset flsea|c3vd|generic`（預設 flsea）、`--align lsq_disp|lsq_depth|median|none`、`--pred-type disparity|depth`。
 
 ### 在訓練程式裡直接呼叫
@@ -126,5 +137,6 @@ val_absrel = summary["per_image"]["abs_rel"]   # 用這個選 checkpoint
 
 - [ ] FLSea GT 單位與 `max_depth`（C）
 - [ ] 正式 split 清單 `splits/{train,val,test}.txt`（C）
-- [ ] 第 3 天固定 4–6 張定性圖 → `evaluation/qual_samples.txt`（E）
+- [x] 固定 6 張定性圖 → `evaluation/qual_samples.txt`（E，全部取自 test 的 Horse Canyon，只依零樣本結果挑選，不用來選模型）。由上到下：
+  1. 近距離礁石 2. 中距離（繩子、框架）3. 明亮沙地和岩壁 4. 混濁遠景（遠處被壓近）5. 昏暗岩縫（暗＝遠）6. 開放水域和魚（水域無 GT）
 - [ ] 第 3 天 C 定稿評估腳本後，用定稿版重算零樣本（E）
