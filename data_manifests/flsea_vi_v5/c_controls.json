@@ -1,0 +1,63 @@
+{
+  "release": "flsea_vi_v5_sequence_v1",
+  "labeled_sha256": "30634586b05037bb52db427773b0c3cb837482f7b80231635f0edcbaa38008d1",
+  "labeled_count": 3603,
+  "val_count": 951,
+  "pixel_weighted_l_mean_m": 3.07866490925304,
+  "val_scored": 950,
+  "skipped": [
+    {
+      "file": "16233166893698635_SeaErra_abs_depth.tif",
+      "valid_pixels": 1
+    }
+  ],
+  "min_depth": 0.001,
+  "max_depth": 40.0,
+  "per_image": {
+    "gt_identity": {
+      "abs_rel": 0.0,
+      "sq_rel": 0.0,
+      "rmse": 0.0,
+      "rmse_log": 0.0,
+      "log10": 0.0,
+      "silog": 0.0,
+      "d1": 1.0,
+      "d2": 1.0,
+      "d3": 1.0
+    },
+    "gt_inverse_lsq": {
+      "abs_rel": 2.144004088992679e-08,
+      "sq_rel": 1.009266409397454e-15,
+      "rmse": 4.1960778589685144e-08,
+      "rmse_log": 2.5224419724592938e-08,
+      "log10": 9.311291450302483e-09,
+      "silog": 2.522441936629641e-08,
+      "d1": 1.0,
+      "d2": 1.0,
+      "d3": 1.0
+    },
+    "labeled_mean": {
+      "abs_rel": 1.3533416524949968,
+      "sq_rel": 2.657494432965298,
+      "rmse": 1.6002427823402363,
+      "rmse_log": 0.8303482825703766,
+      "log10": 0.3299070602861341,
+      "silog": 0.6341162495995277,
+      "d1": 0.09478975289512076,
+      "d2": 0.2520178250298792,
+      "d3": 0.45654598664920615
+    },
+    "image_mean_oracle": {
+      "abs_rel": 0.30469601019706694,
+      "sq_rel": 0.19359974456995974,
+      "rmse": 0.5020305531104569,
+      "rmse_log": 0.3302780012018319,
+      "log10": 0.1175605828442488,
+      "silog": 0.32750508316266785,
+      "d1": 0.5213022762505568,
+      "d2": 0.8125014738808564,
+      "d3": 0.9343094860694993
+    }
+  },
+  "note": "Constant predictions are in metres without alignment. The per-image oracle uses val GT only for a sanity check."
+}

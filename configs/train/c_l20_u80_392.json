@@ -1,0 +1,12 @@
+{
+  "exp_name": "C_L20_U80_s0",
+  "owner": "C",
+  "note": "20% labeled + 80% raw teacher disparity, same 11255 optimizer updates",
+  "seed": 0,
+  "model": {"encoder": "vits"},
+  "data": {"train_manifest": "splits/c20/labeled.jsonl", "input_size": 392, "pseudo_dir": "outputs/C_pseudo_s0"},
+  "loss": {"preset": "ssi_gm"},
+  "optim": {"batch_size": 8, "epochs": 5, "encoder_lr": 5e-6, "decoder_lr_mult": 10.0, "weight_decay": 0.01},
+  "sched": {"type": "poly", "power": 0.9, "warmup_steps": 0},
+  "train": {"amp": "bf16", "deterministic": true}
+}

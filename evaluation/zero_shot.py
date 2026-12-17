@@ -1,7 +1,7 @@
 """Day 2 (E): zero-shot Depth Anything V2 on the target dataset.
 
 Saves raw model output (affine-invariant disparity, original resolution) as
-float16 .npy per sample, then scores it with evaluation/evaluate.py so the
+float16 .npy per sample (float32 if needed), then scores it with evaluation/evaluate.py so the
 numbers are reproducible from the saved predictions alone.
 
 Example
@@ -24,7 +24,7 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from depth_anything_v2.dpt import DepthAnythingV2  # noqa: E402
 from evaluation.datasets import PRESETS, read_list, read_rgb_bgr  # noqa: E402
-from evaluation.evaluate import evaluate, format_summary, sample_key, write_results  # noqa: E402
+from evaluation.evaluate import evaluate, format_summary, sample_key, storage_disparity, write_results  # noqa: E402
 
 MODEL_CONFIGS = {
     "vits": {"encoder": "vits", "features": 64, "out_channels": [48, 96, 192, 384]},
@@ -66,7 +66,7 @@ def main():
             if os.path.exists(out):
                 continue
             disp = model.infer_image(read_rgb_bgr(rgb_path), a.input_size)
-            np.save(out, disp.astype(np.float16))
+            np.save(out, storage_disparity(disp), allow_pickle=False)
             if (i + 1) % 50 == 0:
                 print(f"  inferred {i + 1}/{len(pairs)}  ({time.time() - t0:.0f}s)")
     infer_s = time.time() - t0

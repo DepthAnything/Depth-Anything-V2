@@ -1,0 +1,12 @@
+{
+  "_comment": "392 baseline（全部消融的比較基準）。第 4 天鎖定後，改動須全員同意。",
+  "exp_name": "baseline_vits_392",
+  "owner": "D",
+  "seed": 0,
+  "model": {"encoder": "vits"},
+  "data": {"input_size": 392},
+  "loss": {"preset": "ssi_gm"},
+  "optim": {"batch_size": 8, "epochs": 5, "encoder_lr": 5e-6, "decoder_lr_mult": 10.0, "weight_decay": 0.01},
+  "sched": {"type": "poly", "power": 0.9, "warmup_steps": 0},
+  "train": {"amp": "bf16", "deterministic": true}
+}

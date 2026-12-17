@@ -24,6 +24,19 @@ from evaluation.datasets import PRESETS, read_depth_m, read_list
 from evaluation.metrics import METRIC_KEYS, MetricAccumulator, align_prediction, valid_mask
 
 
+def storage_disparity(pred: np.ndarray) -> np.ndarray:
+    """Preserve the usual float16 rounding unless a frame would overflow.
+
+    Relative disparity has no fixed scale. Never clip it to the metric GT range.
+    """
+    pred = np.asarray(pred, dtype=np.float32)
+    if not np.isfinite(pred).all():
+        raise ValueError("Non-finite raw disparity")
+    if np.abs(pred).max() > float(np.finfo(np.float16).max):
+        return pred
+    return pred.astype(np.float16)
+
+
 def sample_key(rgb_path: str, data_root: str = "") -> str:
     rel = os.path.relpath(rgb_path, data_root) if data_root else rgb_path
     rel = os.path.splitext(rel)[0]
@@ -74,6 +87,8 @@ def evaluate(pairs, data_root, preset, pred_fn, pred_type, align, min_depth=None
         if mask.sum() < 10:
             acc.update(key, gt, gt, np.zeros_like(mask), extra={"seq": seq})
             continue
+        if not np.isfinite(pred[mask]).all():
+            raise ValueError(f"Non-finite prediction on valid pixels for {key}")
         depth, info = align_prediction(pred, gt, mask, pred_type, align, min_d, max_d)
         acc.update(key, depth, gt, mask, extra={"seq": seq, "scale": info["scale"], "shift": info["shift"],
                                                 "valid_ratio": float(mask.mean())})

@@ -1,0 +1,26 @@
+{
+  "C_L20_s0": {
+    "L": 90040,
+    "U": 0,
+    "unique": 3603,
+    "logged_U_intervals_verified": 0
+  },
+  "C_L20_U80_s0": {
+    "L": 18010,
+    "U": 72030,
+    "unique": 18014,
+    "logged_U_intervals_verified": 226
+  },
+  "C_L20_s1": {
+    "L": 90040,
+    "U": 0,
+    "unique": 3603,
+    "logged_U_intervals_verified": 0
+  },
+  "C_L20_U80_s1": {
+    "L": 18010,
+    "U": 72030,
+    "unique": 18014,
+    "logged_U_intervals_verified": 226
+  }
+}

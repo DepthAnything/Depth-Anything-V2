@@ -1,0 +1,10 @@
+{
+  "_comment": "假資料煙霧測試：先跑 python -m training.make_fake_data",
+  "exp_name": "smoke_fake",
+  "output_root": "outputs/_smoke",
+  "data": {"root": "outputs/_fake_flsea/data", "train_manifest": "outputs/_fake_flsea/train.jsonl",
+           "val_list": "outputs/_fake_flsea/val.txt", "test_list": "outputs/_fake_flsea/test.txt",
+           "input_size": 196, "num_workers": 2},
+  "optim": {"batch_size": 4, "epochs": 2},
+  "train": {"log_every": 4}
+}

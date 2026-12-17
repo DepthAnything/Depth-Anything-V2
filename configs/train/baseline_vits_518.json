@@ -1,0 +1,12 @@
+{
+  "_comment": "518 baseline（整合版的比較基準）。10GB 顯卡放不下 batch 8，用 4×2 梯度累積，有效 batch 仍為 8。第 4 天鎖定後，改動須全員同意。",
+  "exp_name": "baseline_vits_518",
+  "owner": "D",
+  "seed": 0,
+  "model": {"encoder": "vits"},
+  "data": {"input_size": 518},
+  "loss": {"preset": "ssi_gm"},
+  "optim": {"batch_size": 8, "accum_steps": 2, "epochs": 5, "encoder_lr": 5e-6, "decoder_lr_mult": 10.0, "weight_decay": 0.01},
+  "sched": {"type": "poly", "power": 0.9, "warmup_steps": 0},
+  "train": {"amp": "bf16", "deterministic": true}
+}
