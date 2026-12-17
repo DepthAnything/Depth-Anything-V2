@@ -1,0 +1,311 @@
+{
+  "status": "pass",
+  "depth_settings": {
+    "scale_to_m": 1.0,
+    "min_depth": 0.001,
+    "max_depth": 40.0
+  },
+  "mask_rule": "isfinite(gt_m) & (gt_m > min_depth) & (gt_m < max_depth)",
+  "unit_tests_passed": 13,
+  "sampled_by_split": {
+    "train": 31,
+    "val": 3,
+    "test": 3
+  },
+  "sampled_pairs": 37,
+  "records": [
+    {
+      "sample_id": "canyons/flatiron/16233051862684293",
+      "split": "train",
+      "valid_pixels": 563652,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 18.91788101196289
+    },
+    {
+      "sample_id": "canyons/flatiron/16233053101627138",
+      "split": "train",
+      "valid_pixels": 336617,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 4.011816501617432
+    },
+    {
+      "sample_id": "canyons/flatiron/16233054342608783",
+      "split": "train",
+      "valid_pixels": 575113,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 3.872349977493286
+    },
+    {
+      "sample_id": "canyons/u_canyon/16233043763678300",
+      "split": "train",
+      "valid_pixels": 501468,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 8.554765701293945
+    },
+    {
+      "sample_id": "canyons/u_canyon/16233045210717881",
+      "split": "train",
+      "valid_pixels": 468395,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 6.907810211181641
+    },
+    {
+      "sample_id": "canyons/u_canyon/16233046657681034",
+      "split": "train",
+      "valid_pixels": 574559,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 7.622204303741455
+    },
+    {
+      "sample_id": "red_sea/big_dice_loop/16316007748831346",
+      "split": "train",
+      "valid_pixels": 71220,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 5.00957727432251
+    },
+    {
+      "sample_id": "red_sea/big_dice_loop/16316007787091913",
+      "split": "train",
+      "valid_pixels": 361546,
+      "pixels_20_to_40": 5588,
+      "max_valid_gt_m": 38.89790725708008
+    },
+    {
+      "sample_id": "red_sea/big_dice_loop/16316009345978889",
+      "split": "train",
+      "valid_pixels": 389366,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 9.626886367797852
+    },
+    {
+      "sample_id": "red_sea/big_dice_loop/16316010948896842",
+      "split": "train",
+      "valid_pixels": 397856,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 15.664525985717773
+    },
+    {
+      "sample_id": "red_sea/coral_table_loop/16315955232437742",
+      "split": "train",
+      "valid_pixels": 339919,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 18.601274490356445
+    },
+    {
+      "sample_id": "red_sea/coral_table_loop/16315955747393522",
+      "split": "train",
+      "valid_pixels": 432850,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 10.53718090057373
+    },
+    {
+      "sample_id": "red_sea/coral_table_loop/16315956264349985",
+      "split": "train",
+      "valid_pixels": 415705,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 2.159376621246338
+    },
+    {
+      "sample_id": "red_sea/cross_pyramid_loop/16315964096184783",
+      "split": "train",
+      "valid_pixels": 5249,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 3.2976291179656982
+    },
+    {
+      "sample_id": "red_sea/cross_pyramid_loop/16315964934942310",
+      "split": "train",
+      "valid_pixels": 512185,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 4.1100172996521
+    },
+    {
+      "sample_id": "red_sea/cross_pyramid_loop/16315965774934826",
+      "split": "train",
+      "valid_pixels": 63752,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 5.605077743530273
+    },
+    {
+      "sample_id": "red_sea/dice_path/16315279724905205",
+      "split": "train",
+      "valid_pixels": 239158,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 4.922615051269531
+    },
+    {
+      "sample_id": "red_sea/dice_path/16315280446005776",
+      "split": "train",
+      "valid_pixels": 469137,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 5.728819847106934
+    },
+    {
+      "sample_id": "red_sea/dice_path/16315281167961311",
+      "split": "train",
+      "valid_pixels": 508422,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 4.329208850860596
+    },
+    {
+      "sample_id": "red_sea/landward_path/16315129172937853",
+      "split": "train",
+      "valid_pixels": 544817,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 8.110136985778809
+    },
+    {
+      "sample_id": "red_sea/landward_path/16315129783062460",
+      "split": "train",
+      "valid_pixels": 36574,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 3.5282177925109863
+    },
+    {
+      "sample_id": "red_sea/landward_path/16315130391211751",
+      "split": "train",
+      "valid_pixels": 129490,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 3.8323373794555664
+    },
+    {
+      "sample_id": "red_sea/northeast_path/16315110802147233",
+      "split": "train",
+      "valid_pixels": 193599,
+      "pixels_20_to_40": 2118,
+      "max_valid_gt_m": 22.757932662963867
+    },
+    {
+      "sample_id": "red_sea/northeast_path/16315111694103787",
+      "split": "train",
+      "valid_pixels": 465890,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 10.914238929748535
+    },
+    {
+      "sample_id": "red_sea/northeast_path/16315112588180797",
+      "split": "train",
+      "valid_pixels": 530778,
+      "pixels_20_to_40": 29,
+      "max_valid_gt_m": 20.755224227905273
+    },
+    {
+      "sample_id": "red_sea/pier_path/16315299208248909",
+      "split": "train",
+      "valid_pixels": 553833,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 8.597704887390137
+    },
+    {
+      "sample_id": "red_sea/pier_path/16315299884411750",
+      "split": "train",
+      "valid_pixels": 550644,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 10.554495811462402
+    },
+    {
+      "sample_id": "red_sea/pier_path/16315300562366269",
+      "split": "train",
+      "valid_pixels": 551848,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 10.699524879455566
+    },
+    {
+      "sample_id": "red_sea/sub_pier/16316026388705614",
+      "split": "train",
+      "valid_pixels": 124090,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 1.9553086757659912
+    },
+    {
+      "sample_id": "red_sea/sub_pier/16316026963798482",
+      "split": "train",
+      "valid_pixels": 511170,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 12.642404556274414
+    },
+    {
+      "sample_id": "red_sea/sub_pier/16316027537895732",
+      "split": "train",
+      "valid_pixels": 225898,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 4.861086845397949
+    },
+    {
+      "sample_id": "canyons/tiny_canyon/16233165812779584",
+      "split": "val",
+      "valid_pixels": 273031,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 5.134866714477539
+    },
+    {
+      "sample_id": "canyons/tiny_canyon/16233166288747470",
+      "split": "val",
+      "valid_pixels": 462059,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 2.4234280586242676
+    },
+    {
+      "sample_id": "canyons/tiny_canyon/16233166893698635",
+      "split": "val",
+      "valid_pixels": 1,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 0.8645554184913635
+    },
+    {
+      "sample_id": "canyons/horse_canyon/16233155481815680",
+      "split": "test",
+      "valid_pixels": 541274,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 3.6957685947418213
+    },
+    {
+      "sample_id": "canyons/horse_canyon/16233156244793308",
+      "split": "test",
+      "valid_pixels": 557189,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 5.012411117553711
+    },
+    {
+      "sample_id": "canyons/horse_canyon/16233157036004763",
+      "split": "test",
+      "valid_pixels": 405753,
+      "pixels_20_to_40": 0,
+      "max_valid_gt_m": 2.7596640586853027
+    }
+  ],
+  "gt_as_affine_disparity_evaluation": {
+    "max_depth": 40.0,
+    "abs_rel": 1.8327297419024001e-07,
+    "d1": 1.0,
+    "align": "lsq_disp"
+  },
+  "evaluation_sanity": {
+    "synthetic_checks": 9,
+    "real_val_gt_checks": 5,
+    "status": "pass"
+  },
+  "limitations": [
+    "One synthetic masked optimization step tests the loader contract; no full Depth Anything V2 training run is claimed.",
+    "The shared D training framework is not yet present in the inspected repository branches; its integration must use the published FLSea loader/config."
+  ],
+  "train_batch_smoke": {
+    "mode": "train",
+    "samples": 18014,
+    "workers": 2,
+    "max_depth": 40.0,
+    "image_shape": [
+      2,
+      3,
+      518,
+      518
+    ],
+    "depth_shape": [
+      2,
+      518,
+      518
+    ],
+    "mask_dtype": "torch.bool",
+    "all_finite": true
+  }
+}

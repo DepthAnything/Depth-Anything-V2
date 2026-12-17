@@ -1,0 +1,23 @@
+{
+  "release_id": "flsea_vi_v5_sequence_v1",
+  "status": "released",
+  "type": "project_defined_sequence_holdout",
+  "dataset_version": 5,
+  "overlap_review": "notes_and_sampled_rgb_screening",
+  "review_record": "data_manifests/flsea_vi_v5/split_review.json",
+  "spatial_disjointness_proven": false,
+  "sequences": {
+    "canyons/flatiron": {"split": "train", "overlap_group": "canyons_flatiron_u"},
+    "canyons/horse_canyon": {"split": "test", "overlap_group": "canyons_horse"},
+    "canyons/tiny_canyon": {"split": "val", "overlap_group": "canyons_tiny"},
+    "canyons/u_canyon": {"split": "train", "overlap_group": "canyons_flatiron_u"},
+    "red_sea/big_dice_loop": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/coral_table_loop": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/cross_pyramid_loop": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/dice_path": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/landward_path": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/northeast_path": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/pier_path": {"split": "train", "overlap_group": "red_sea_conservative"},
+    "red_sea/sub_pier": {"split": "train", "overlap_group": "red_sea_conservative"}
+  }
+}

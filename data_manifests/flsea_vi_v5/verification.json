@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "checksums_sha256": "2e11bfccb7f29f6e5aa1ef959c162975641b9eff7e2e508cd7ecfca678a8ca2b",
+  "expected": 40998,
+  "matched": 40998,
+  "missing": 0,
+  "mismatched": 0,
+  "unreadable": 0,
+  "outside_root": 0,
+  "failures": []
+}

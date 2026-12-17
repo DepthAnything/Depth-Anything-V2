@@ -1,0 +1,6 @@
+# FLSea loader, evaluation and data-contract tests. Install torch for your device.
+numpy
+opencv-python
+tifffile
+imagecodecs
+torch

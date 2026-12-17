@@ -4,12 +4,11 @@ The contract between everyone is a SPLIT LIST FILE, one sample per line:
 
     <rgb_path> <gt_depth_path>
 
-(paths relative to --data-root, whitespace-separated). C produces the official
-train/val/test lists on day 3; until then E uses a temporary list.
+(paths relative to --data-root, whitespace-separated). Project FLSea lists are
+published under splits/; see splits/README.md for the sequence-holdout protocol.
 
-Presets below encode how to turn the stored GT into METRES. They are written
-from the dataset papers and MUST be checked by C against the actual files
-(day 1 task: "check GT format, units, invalid values").
+Presets below encode how to turn stored GT into METRES. FLSea units and range
+were checked against the actual files and share configs/flsea.json with training.
 """
 from __future__ import annotations
 
@@ -18,6 +17,8 @@ from dataclasses import dataclass
 
 import cv2
 import numpy as np
+
+from configs.flsea import FLSEA_DEPTH
 
 
 @dataclass
@@ -33,7 +34,8 @@ PRESETS = {
     # C3VD: 16-bit TIFF, 0..65535 linearly maps to 0..100 mm  -> metres
     "c3vd": DepthPreset("c3vd", 0.1 / 65535.0, 1e-4, 0.1, "uint16 tiff, 0-65535 => 0-100 mm (verify!)"),
     # FLSea: float TIFF already in metres, 0 / nan = invalid
-    "flsea": DepthPreset("flsea", 1.0, 1e-3, 20.0, "float32 tiff in metres, 0 = invalid (verify max range!)"),
+    "flsea": DepthPreset("flsea", FLSEA_DEPTH.scale_to_m, FLSEA_DEPTH.min_depth, FLSEA_DEPTH.max_depth,
+                         "float32 TIFF in metres; finite GT strictly inside (0.001, 40) m"),
     # generic: float depth in metres (npy / tiff / exr)
     "generic": DepthPreset("generic", 1.0, 1e-3, 1e3, "already metres"),
 }

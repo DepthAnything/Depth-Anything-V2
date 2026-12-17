@@ -1,0 +1,50 @@
+[
+  {
+    "sample_id": "canyons/tiny_canyon/16233166894858944",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166894858944.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166894858944_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "canyons/tiny_canyon/16233166895786488",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166895786488.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166895786488_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "canyons/tiny_canyon/16233166896708803",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166896708803.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166896708803_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "canyons/tiny_canyon/16233166897783282",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166897783282.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166897783282_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "canyons/tiny_canyon/16233166898839460",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166898839460.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166898839460_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "canyons/tiny_canyon/16233166899831064",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166899831064.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166899831064_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "canyons/tiny_canyon/16233166900658526",
+    "reason": "no finite positive GT pixels",
+    "image": "canyons/tiny_canyon/imgs/16233166900658526.tiff",
+    "depth": "canyons/tiny_canyon/depth/16233166900658526_SeaErra_abs_depth.tif"
+  },
+  {
+    "sample_id": "red_sea/pier_path/16315300176400046",
+    "reason": "no finite positive GT pixels",
+    "image": "red_sea/pier_path/imgs/16315300176400046.tiff",
+    "depth": "red_sea/pier_path/depth/16315300176400046_SeaErra_abs_depth.tif"
+  }
+]

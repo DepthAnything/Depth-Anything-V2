@@ -1,0 +1,99 @@
+{
+  "dataset": "viseaonlab/flsea-vi",
+  "kaggle_version": 5,
+  "kagglehub_handle": "viseaonlab/flsea-vi/versions/5",
+  "source_page": "https://www.kaggle.com/datasets/viseaonlab/flsea-vi/versions/5",
+  "license": "CC BY-NC-SA 4.0",
+  "paper": "https://doi.org/10.1002/rob.70291",
+  "selection": "Original VI RGB, exact-timestamp paired GT, and sequence notes; no Stereo or enhanced RGB",
+  "expected_files": 40998,
+  "rgb_gt_pairs": 20493,
+  "excluded_pairs": 8,
+  "usable_pairs": 20485,
+  "sequence_count": 12,
+  "selected_uncompressed_bytes": 58534429414,
+  "full_source_archive_bytes": 90119311297,
+  "ground_truth": {
+    "dtype": "float32",
+    "format": "TIFF",
+    "unit": "metre",
+    "scale_to_m": 1.0,
+    "height": 608,
+    "width": 968,
+    "invalid_zero": true
+  },
+  "sha256sums_sha256": "2e11bfccb7f29f6e5aa1ef959c162975641b9eff7e2e508cd7ecfca678a8ca2b",
+  "excluded_samples_sha256": "0a99ecad848f8221a0af40134df6afb6ea5cde4b700ca3b6cddb33b35bbcd5b6",
+  "per_sequence": {
+    "canyons/flatiron": {
+      "pairs": 2474,
+      "excluded": 0,
+      "usable": 2474
+    },
+    "canyons/horse_canyon": {
+      "pairs": 1520,
+      "excluded": 0,
+      "usable": 1520
+    },
+    "canyons/tiny_canyon": {
+      "pairs": 958,
+      "excluded": 7,
+      "usable": 951
+    },
+    "canyons/u_canyon": {
+      "pairs": 2895,
+      "excluded": 0,
+      "usable": 2895
+    },
+    "red_sea/big_dice_loop": {
+      "pairs": 3159,
+      "excluded": 0,
+      "usable": 3159
+    },
+    "red_sea/coral_table_loop": {
+      "pairs": 1017,
+      "excluded": 0,
+      "usable": 1017
+    },
+    "red_sea/cross_pyramid_loop": {
+      "pairs": 1652,
+      "excluded": 0,
+      "usable": 1652
+    },
+    "red_sea/dice_path": {
+      "pairs": 1428,
+      "excluded": 0,
+      "usable": 1428
+    },
+    "red_sea/landward_path": {
+      "pairs": 1204,
+      "excluded": 0,
+      "usable": 1204
+    },
+    "red_sea/northeast_path": {
+      "pairs": 1759,
+      "excluded": 0,
+      "usable": 1759
+    },
+    "red_sea/pier_path": {
+      "pairs": 1336,
+      "excluded": 1,
+      "usable": 1335
+    },
+    "red_sea/sub_pier": {
+      "pairs": 1091,
+      "excluded": 0,
+      "usable": 1091
+    }
+  },
+  "formal_splits_status": "released",
+  "formal_splits_release": "flsea_vi_v5_sequence_v1",
+  "formal_splits_plan": "data_manifests/flsea_vi_v5/split_plan.json",
+  "formal_splits_summary": "splits/summary.json",
+  "full_source_uncompressed_bytes": 92353619766,
+  "download_example": {
+    "package": "kagglehub",
+    "version": "1.0.3",
+    "requires_python": ">=3.11"
+  }
+}

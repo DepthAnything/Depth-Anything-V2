@@ -1,0 +1,119 @@
+{
+  "release_id": "flsea_vi_v5_sequence_v1",
+  "type": "project_defined_sequence_holdout",
+  "source": "viseaonlab/flsea-vi/versions/5",
+  "source_checksums_sha256": "2e11bfccb7f29f6e5aa1ef959c162975641b9eff7e2e508cd7ecfca678a8ca2b",
+  "exclusions_sha256": "0a99ecad848f8221a0af40134df6afb6ea5cde4b700ca3b6cddb33b35bbcd5b6",
+  "split_plan_sha256": "4864a90e853d9689851ff7bb3dde5dbdc9c5915d793fbbd6ad51c046d6019380",
+  "split_review_sha256": "846cfaaf19c8b28b0541b30874541c152a6a0a66604a083c49b131428a5e8a92",
+  "raw_pairs": 20493,
+  "excluded_pairs": 8,
+  "usable_pairs": 20485,
+  "counts": {
+    "train": 18014,
+    "val": 951,
+    "test": 1520
+  },
+  "percentages": {
+    "train": 87.9375,
+    "val": 4.6424,
+    "test": 7.4201
+  },
+  "per_sequence": {
+    "canyons/flatiron": {
+      "split": "train",
+      "overlap_group": "canyons_flatiron_u",
+      "usable": 2474
+    },
+    "canyons/horse_canyon": {
+      "split": "test",
+      "overlap_group": "canyons_horse",
+      "usable": 1520
+    },
+    "canyons/tiny_canyon": {
+      "split": "val",
+      "overlap_group": "canyons_tiny",
+      "usable": 951
+    },
+    "canyons/u_canyon": {
+      "split": "train",
+      "overlap_group": "canyons_flatiron_u",
+      "usable": 2895
+    },
+    "red_sea/big_dice_loop": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 3159
+    },
+    "red_sea/coral_table_loop": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1017
+    },
+    "red_sea/cross_pyramid_loop": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1652
+    },
+    "red_sea/dice_path": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1428
+    },
+    "red_sea/landward_path": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1204
+    },
+    "red_sea/northeast_path": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1759
+    },
+    "red_sea/pier_path": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1335
+    },
+    "red_sea/sub_pier": {
+      "split": "train",
+      "overlap_group": "red_sea_conservative",
+      "usable": 1091
+    }
+  },
+  "checks": {
+    "complete_partition": true,
+    "sample_overlap": 0,
+    "sequence_overlap": 0,
+    "declared_group_overlap": 0,
+    "exact_rgb_content_overlap": 0,
+    "excluded_present": 0
+  },
+  "spatial_disjointness_proven": false,
+  "files": {
+    "train.txt": {
+      "sha256": "56a7b01223547ef65324d717fe8e50684e394b724182eb5aa664052683691318",
+      "lines": 18014
+    },
+    "train.jsonl": {
+      "sha256": "67517e3d1f1694db52025c8a6250105ded8cbe9ea0ce3566020191c1720397bb",
+      "lines": 18014
+    },
+    "val.txt": {
+      "sha256": "e6dff7d4e1f2200499faafee1756276f7b440c5e6f0c732f1c3848dbdda71b52",
+      "lines": 951
+    },
+    "val.jsonl": {
+      "sha256": "25d4ca102cbd3ef7771e51999e14fbbb07579aa41aaa32d7c6d2f13fdabf8a24",
+      "lines": 951
+    },
+    "test.txt": {
+      "sha256": "12e20f8ac4db25734758c51514cd48914be3cba550ca393dbc7e5bfd290f6046",
+      "lines": 1520
+    },
+    "test.jsonl": {
+      "sha256": "0f49e7a785a9976f515bd7080dac0605327c209e81bfe3f75487ab925bb36689",
+      "lines": 1520
+    }
+  }
+}

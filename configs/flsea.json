@@ -1,0 +1,5 @@
+{
+  "scale_to_m": 1.0,
+  "min_depth": 0.001,
+  "max_depth": 40.0
+}

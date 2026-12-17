@@ -1,0 +1,208 @@
+{
+  "method": "SIFT (600 features), Lowe ratio 0.7, homography RANSAC 3px at 484x304; RNG seed 0",
+  "frames_per_sequence": 32,
+  "sequence_pairs": [
+    {
+      "sequences": [
+        "canyons/flatiron",
+        "canyons/horse_canyon"
+      ],
+      "compared_pairs": 1024,
+      "max_homography_inliers": 4,
+      "top_matches": [
+        {
+          "left": "canyons/flatiron/imgs/16233054019593778.tiff",
+          "right": "canyons/horse_canyon/imgs/16233156219783087.tiff",
+          "inliers": 4,
+          "ratio_matches": 9
+        },
+        {
+          "left": "canyons/flatiron/imgs/16233053539792161.tiff",
+          "right": "canyons/horse_canyon/imgs/16233155924817060.tiff",
+          "inliers": 0,
+          "ratio_matches": 11
+        },
+        {
+          "left": "canyons/flatiron/imgs/16233052740591834.tiff",
+          "right": "canyons/horse_canyon/imgs/16233155924817060.tiff",
+          "inliers": 0,
+          "ratio_matches": 9
+        }
+      ]
+    },
+    {
+      "sequences": [
+        "canyons/flatiron",
+        "canyons/tiny_canyon"
+      ],
+      "compared_pairs": 1024,
+      "max_homography_inliers": 8,
+      "top_matches": [
+        {
+          "left": "canyons/flatiron/imgs/16233054180629113.tiff",
+          "right": "canyons/tiny_canyon/imgs/16233165936727302.tiff",
+          "inliers": 8,
+          "ratio_matches": 12
+        },
+        {
+          "left": "canyons/flatiron/imgs/16233052740591834.tiff",
+          "right": "canyons/tiny_canyon/imgs/16233165967700431.tiff",
+          "inliers": 4,
+          "ratio_matches": 13
+        },
+        {
+          "left": "canyons/flatiron/imgs/16233054019593778.tiff",
+          "right": "canyons/tiny_canyon/imgs/16233165967700431.tiff",
+          "inliers": 0,
+          "ratio_matches": 20
+        }
+      ]
+    },
+    {
+      "sequences": [
+        "canyons/flatiron",
+        "canyons/u_canyon"
+      ],
+      "compared_pairs": 1024,
+      "max_homography_inliers": 16,
+      "top_matches": [
+        {
+          "left": "canyons/flatiron/imgs/16233054342608783.tiff",
+          "right": "canyons/u_canyon/imgs/16233045630727768.tiff",
+          "inliers": 16,
+          "ratio_matches": 21
+        },
+        {
+          "left": "canyons/flatiron/imgs/16233052341674185.tiff",
+          "right": "canyons/u_canyon/imgs/16233045069877131.tiff",
+          "inliers": 15,
+          "ratio_matches": 18
+        },
+        {
+          "left": "canyons/flatiron/imgs/16233052261654294.tiff",
+          "right": "canyons/u_canyon/imgs/16233045069877131.tiff",
+          "inliers": 13,
+          "ratio_matches": 16
+        }
+      ]
+    },
+    {
+      "sequences": [
+        "canyons/horse_canyon",
+        "canyons/tiny_canyon"
+      ],
+      "compared_pairs": 1024,
+      "max_homography_inliers": 10,
+      "top_matches": [
+        {
+          "left": "canyons/horse_canyon/imgs/16233156268732848.tiff",
+          "right": "canyons/tiny_canyon/imgs/16233166121747208.tiff",
+          "inliers": 10,
+          "ratio_matches": 22
+        },
+        {
+          "left": "canyons/horse_canyon/imgs/16233156219783087.tiff",
+          "right": "canyons/tiny_canyon/imgs/16233166152718503.tiff",
+          "inliers": 9,
+          "ratio_matches": 13
+        },
+        {
+          "left": "canyons/horse_canyon/imgs/16233156268732848.tiff",
+          "right": "canyons/tiny_canyon/imgs/16233166245746953.tiff",
+          "inliers": 9,
+          "ratio_matches": 11
+        }
+      ]
+    },
+    {
+      "sequences": [
+        "canyons/horse_canyon",
+        "canyons/u_canyon"
+      ],
+      "compared_pairs": 1024,
+      "max_homography_inliers": 8,
+      "top_matches": [
+        {
+          "left": "canyons/horse_canyon/imgs/16233156268732848.tiff",
+          "right": "canyons/u_canyon/imgs/16233044136709468.tiff",
+          "inliers": 8,
+          "ratio_matches": 21
+        },
+        {
+          "left": "canyons/horse_canyon/imgs/16233156317702560.tiff",
+          "right": "canyons/u_canyon/imgs/16233044136709468.tiff",
+          "inliers": 7,
+          "ratio_matches": 21
+        },
+        {
+          "left": "canyons/horse_canyon/imgs/16233156761882627.tiff",
+          "right": "canyons/u_canyon/imgs/16233044883737597.tiff",
+          "inliers": 7,
+          "ratio_matches": 15
+        }
+      ]
+    },
+    {
+      "sequences": [
+        "canyons/tiny_canyon",
+        "canyons/u_canyon"
+      ],
+      "compared_pairs": 1024,
+      "max_homography_inliers": 7,
+      "top_matches": [
+        {
+          "left": "canyons/tiny_canyon/imgs/16233166523859355.tiff",
+          "right": "canyons/u_canyon/imgs/16233043856762862.tiff",
+          "inliers": 7,
+          "ratio_matches": 9
+        },
+        {
+          "left": "canyons/tiny_canyon/imgs/16233165842736360.tiff",
+          "right": "canyons/u_canyon/imgs/16233044229718094.tiff",
+          "inliers": 5,
+          "ratio_matches": 14
+        },
+        {
+          "left": "canyons/tiny_canyon/imgs/16233165904661837.tiff",
+          "right": "canyons/u_canyon/imgs/16233044043624306.tiff",
+          "inliers": 5,
+          "ratio_matches": 9
+        }
+      ]
+    }
+  ],
+  "limitation": "Sampled appearance screening; not a proof of spatial disjointness.",
+  "source_notes": [
+    "canyons/flatiron/notes.txt",
+    "canyons/horse_canyon/notes.txt",
+    "canyons/tiny_canyon/notes.txt",
+    "canyons/u_canyon/notes.txt"
+  ],
+  "notes_inventory": "All 12 source notes were read; their file digests are pinned in the source SHA256SUMS.",
+  "reviewed_top_pairs_per_sequence_pair": 2,
+  "decisions": [
+    {
+      "group": "canyons_flatiron_u",
+      "decision": "Keep Flatiron and U Canyon together. Sampled high-match views show similar distinctive rock arrangements; treat possible overlap conservatively."
+    },
+    {
+      "group": "red_sea_conservative",
+      "decision": "Keep all eight Red Sea sequences together. Notes repeatedly describe pier, pipes, blocks and coral-table structures. No claim that every pair overlaps; do not risk separating connected paths."
+    },
+    {
+      "group": "canyons_horse",
+      "decision": "Hold out the complete Horse Canyon sequence for test. Reviewed candidate views against Tiny Canyon contain common portable scale cards; surrounding geometry does not establish a shared site."
+    },
+    {
+      "group": "canyons_tiny",
+      "decision": "Hold out the complete Tiny Canyon sequence for validation, excluding seven frames with no valid GT. Source notes describe a separately named, smaller canyon."
+    }
+  ],
+  "limitations": [
+    "Only 32 uniformly spaced frames per canyon sequence were screened (128 frames, 6144 cross-sequence pairs). The two highest-inlier candidates per sequence pair were inspected visually.",
+    "Feature matches on portable scale cards or repeated seabed textures do not establish a shared fixed scene.",
+    "No common-coordinate camera-pose reconstruction was available in the selected RGB/GT/notes release. Unsampled overlap cannot be ruled out.",
+    "This is a project sequence-holdout protocol, not an official benchmark split or proof of geographic independence.",
+    "Validation and test contain canyon sequences only; results cannot claim held-out Red Sea performance. Training contains both regions."
+  ]
+}

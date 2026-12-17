@@ -1,0 +1,103 @@
+{
+  "status": "pass",
+  "split_reader": {
+    "train": 18014,
+    "val": 951,
+    "test": 1520
+  },
+  "sampled_pairs": {
+    "train": [
+      {
+        "image": "canyons/flatiron/imgs/16233051862684293.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      },
+      {
+        "image": "red_sea/coral_table_loop/imgs/16315955718463025.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      },
+      {
+        "image": "red_sea/sub_pier/imgs/16316027537895732.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      }
+    ],
+    "val": [
+      {
+        "image": "canyons/tiny_canyon/imgs/16233165812779584.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      },
+      {
+        "image": "canyons/tiny_canyon/imgs/16233166288747470.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      },
+      {
+        "image": "canyons/tiny_canyon/imgs/16233166893698635.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      }
+    ],
+    "test": [
+      {
+        "image": "canyons/horse_canyon/imgs/16233155481815680.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      },
+      {
+        "image": "canyons/horse_canyon/imgs/16233156244793308.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      },
+      {
+        "image": "canyons/horse_canyon/imgs/16233157036004763.tiff",
+        "gt_shape": [
+          608,
+          968
+        ],
+        "gt_dtype": "float32"
+      }
+    ]
+  },
+  "release_id": "flsea_vi_v5_sequence_v1",
+  "verified_usable_paths": 40970,
+  "split_reproduction": "pass",
+  "unit_tests": {
+    "passed": 13,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "evaluation_sanity": {
+    "synthetic_checks": 9,
+    "real_val_gt_checks": 5,
+    "status": "pass",
+    "preset_max_depth_m": 40.0,
+    "note": "Repeated with the shared 40 m preset. This is a reader/GT-as-pred check, not a model benchmark."
+  },
+  "depth_range_verification": "data_manifests/flsea_vi_v5/depth_range_verification.json"
+}
