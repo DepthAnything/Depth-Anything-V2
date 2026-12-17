@@ -1,0 +1,6 @@
+canyons/horse_canyon/imgs/16233156747815237.tiff canyons/horse_canyon/depth/16233156747815237_SeaErra_abs_depth.tif
+canyons/horse_canyon/imgs/16233156154974840.tiff canyons/horse_canyon/depth/16233156154974840_SeaErra_abs_depth.tif
+canyons/horse_canyon/imgs/16233155623722060.tiff canyons/horse_canyon/depth/16233155623722060_SeaErra_abs_depth.tif
+canyons/horse_canyon/imgs/16233155703869980.tiff canyons/horse_canyon/depth/16233155703869980_SeaErra_abs_depth.tif
+canyons/horse_canyon/imgs/16233156490729516.tiff canyons/horse_canyon/depth/16233156490729516_SeaErra_abs_depth.tif
+canyons/horse_canyon/imgs/16233156860677698.tiff canyons/horse_canyon/depth/16233156860677698_SeaErra_abs_depth.tif
