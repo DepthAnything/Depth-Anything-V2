@@ -33,7 +33,7 @@ import numpy as np
 import torch
 
 from evaluation.datasets import PRESETS, read_rgb_bgr
-from evaluation.evaluate import evaluate, format_summary, sample_key, write_results
+from evaluation.evaluate import evaluate, format_summary, sample_key, storage_disparity, write_results
 from losses import build_loss
 from training.config import load_config
 from training.determinism import patch_dinov2
@@ -118,21 +118,16 @@ def run_eval(model, cfg: dict, pairs, out_dir: Path | None = None, save_pred: bo
         pred_dir.mkdir(parents=True, exist_ok=True)
 
     def pred_fn(rgb_path, key):
-        # 與 zero_shot.py／evaluate.py 相同：預測以 float16 存檔，分數由 float16 值計算，
-        # 所以這裡算的分數和事後用 pred/*.npy 重算的分數逐位元相同。
-        # 尺度不變的 loss 會讓輸出整體越練越大（392 baseline 5 epoch 後約 1e13），超過 float16
-        # 上限 65504 會變 inf。每張先除以自己的正中位數：lsq_disp 會逐張重新擬合尺度，分數不變。
-        disp = model.infer_image(read_rgb_bgr(rgb_path), size)
-        pos = disp[disp > 0]
-        if pos.size:
-            disp = disp / np.median(pos)
-        disp = disp.astype(np.float16)
+        # 與 zero_shot.py 共用精度規則，計分時讀取與存檔相同的值。
+        disp = storage_disparity(model.infer_image(read_rgb_bgr(rgb_path), size))
         if pred_dir is not None:
             np.save(pred_dir / f"{sample_key(rgb_path, root)}.npy", disp)
         return disp.astype(np.float32)
 
     ec = cfg["eval"]
     summary, rows = evaluate(pairs, root, PRESETS[ec["preset"]], pred_fn, "disparity", ec["align"])
+    if not all(math.isfinite(v) for v in summary["per_image"].values()):
+        raise ValueError("Non-finite validation or evaluation metrics")
     if out_dir is not None:
         write_results(str(out_dir), summary, rows)
     return summary
@@ -261,11 +256,15 @@ def train(cfg: dict, out: Path, resume: bool):
             if micro >= steps_per_epoch * accum:     # 湊不滿一次 accumulation 的尾巴丟掉
                 break
             img = batch["image"].to(dev, non_blocking=True)
-            depth = batch["depth"].to(dev, non_blocking=True)
+            mixed = "target" in batch
+            target = batch["target" if mixed else "depth"].to(dev, non_blocking=True)
             mask = batch["valid_mask"].to(dev, non_blocking=True)
             with torch.autocast("cuda", dtype=amp_dtype, enabled=amp_dtype is not None):
                 pred = model(img)
-            loss, logs = criterion(pred.float(), depth, mask, gt_type="depth", image=img)
+            loss, logs = criterion(pred.float(), target, mask,
+                                   gt_type="disparity" if mixed else "depth", image=img)
+            if mixed:
+                logs["pseudo_fraction"] = batch["pseudo"].float().mean().item()
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite loss at step {step}: {logs}")
             if micro % accum == 0:

@@ -45,7 +45,7 @@ depth_config_for_logging = asdict(FLSEA_DEPTH)
 # A 的 loss 若需要逆深度 target，只在 valid_mask 內對 GT 取倒數。
 ```
 
-D 的 FLSea 共用訓練框架目前未出現在已檢查的 repo 分支；接入時應沿用上述 loader／設定，並記錄 `depth_config_for_logging`，不要另設一份 20 m 預設。原作者 `metric_depth/train.py`／`dist_train.sh` 支援的是 Hypersim、VKITTI 等資料集，不是本專題的 FLSea 相對深度訓練入口；其資料集預設值保留原樣。
+[共用訓練框架](../training/README.md)已接入這份 loader 與評估 preset。請直接使用 `python -m training.train` 和 `configs/train/` 內的設定。原作者 `metric_depth/train.py`／`dist_train.sh` 用於 Hypersim、VKITTI 等資料集，保留其資料集預設。
 
 ### 驗證方式
 
@@ -55,7 +55,9 @@ python -m evaluation.sanity_check --list splits/val.txt --data-root data/flsea_v
 python -m tools.flsea.smoke_loader --manifest splits/train.jsonl --root data/flsea_vi --mode train
 ```
 
-測試包含 20–40 m 深度納入、等於 0.001／40 m 排除、NaN／Inf 排除、三種 loader 模式與評估遮罩一致，以及一次合成資料的 masked loss 更新。真實 TIFF 抽查與 GT 自我評估結果見 [depth_range_verification.json](../data_manifests/flsea_vi_v5/depth_range_verification.json)；這些驗證不代表已跑過 D 尚未交付的完整訓練框架。
+測試包含 20–40 m 深度納入、等於 0.001／40 m 排除、NaN／Inf 排除、三種 loader 模式與評估遮罩一致，以及一次合成資料的 masked loss 更新。先前的真實 TIFF 抽查見 [depth_range_verification.json](../data_manifests/flsea_vi_v5/depth_range_verification.json)。完整 val 的 GT 自我檢查及平均深度對照見 [c_controls.json](../data_manifests/flsea_vi_v5/c_controls.json)。val 清單共 951 張，其中 1 張只有 1 個有效像素，依共用評估函式的至少 10 個像素門檻，計分共 950 張。
+
+另見 [C 線偽標籤對照](C_PSEUDO.md)與[固定 L／U 清單](../splits/c20/summary.json)。
 
 ## 正式 split
 

@@ -43,7 +43,7 @@ training/run.sh 392 freeze_partial6_392 freeze.mode='"partial"' freeze.trainable
 | A loss | `loss.*`（直接傳給 `build_loss`） | `--set loss.preset='"ssi_gm_edge"' loss.w_edge=2.0` |
 | B LoRA | `lora.enabled/r/alpha/targets/blocks/lr/dropout` | `--set lora.enabled=true lora.r=16 lora.alpha=32` |
 | B SE | `se.enabled/reduction/lr`（**欄位已預留，模組待 B 接上** `training/model.py`） | — |
-| C 偽標籤 | `data.train_manifest` 指向自己的清單 | 偽標籤 target 的接法待第 4 天決定 |
+| C 偽標籤 | `data.train_manifest`、`data.epoch_samples`、`data.pseudo_dir` | [C 線實驗與重現方式](../docs/C_PSEUDO.md) |
 | D 學習率 | `optim.encoder_lr`、`optim.decoder_lr_mult`、`optim.layer_decay`、`sched.*` | `--set optim.layer_decay=0.8` |
 | E 凍結 | `freeze.mode`：`none`／`decoder_only`／`partial` | `--set freeze.mode='"partial"' freeze.trainable_last_blocks=4` |
 
@@ -86,7 +86,7 @@ outputs/experiment_log.csv   每次訓練結束自動附加一列，貼到共用
   - DINOv2 位置編碼的 bicubic 插值在 CUDA 上沒有決定性的反向傳播，`training/determinism.py` 改用等價的矩陣乘法算梯度（forward 不變）。
   - A 的 loss 原本用 `torch.nanmedian`，bf16 下數值相同的像素很多，梯度每次落在不同像素；改成穩定排序取同一個中位數值。
 - **續跑**：中斷後 `--resume`，結果和不中斷逐位元相同。
-- **零樣本一致**：`--eval-only` 不給權重時，預測檔與分數和 E 的 `evaluation/zero_shot.py` 逐位元相同。訓練中 val 的分數和事後用 `pred/*.npy` 重算的也相同（都用 float16 預測計分）。
+- **零樣本一致**。逐張預測沿用 E 的 `evaluation/zero_shot.py` 儲存規則。通常使用 float16，超過其有限範圍時整張保留 float32。訓練中的 val 和事後讀取 `pred/*.npy` 計分使用相同的數值。
 - 不同 GPU／驅動之間不保證逐位元相同；比較表請註明機器。
 
 ## 6. 檢查指令
@@ -118,7 +118,7 @@ python -m losses.sanity_check                                       # A 的 loss
 
 - 5e-6 在 epoch 0 之後明顯變差；2e-6、1e-6 每個 epoch 都比它好。
 - 同一次訓練中，epoch 之間 val AbsRel 會上下跳約 ±0.003。單一 seed 下，差距小於約 0.005 不宜視為真的改善。
-- 輸出尺度（`pred_median`）會隨訓練持續變大，lr 越小越慢（5e-6：2.9e13，2e-6：1.1e8，1e-6：2.2e5）。評估時已先除以中位數，不影響分數。
+- 輸出尺度（`pred_median`）會隨訓練持續變大，lr 越小越慢（5e-6：2.9e13，2e-6：1.1e8，1e-6：2.2e5）。評估時超過 float16 上限的預測整張以 float32 保存（`evaluation.evaluate.storage_disparity`），不影響分數；表中數字是改用此規則前以「除以中位數再轉 float16」算的，兩者只差捨入誤差。
 - 實驗名稱：`baseline_vits_392`（5e-6）、`lr_enc2e-6_392`、`lr_enc1e-6_392`。
 
 ### 518（2026-12-14）
